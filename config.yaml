@@ -1,0 +1,37 @@
+io:
+  input_dir: ./pdfs
+  output_csv: ./out/word_counts.csv
+  filename_column_sanitize: true
+  save_filename_map_json: ./out/filenames.json
+
+pdf:
+  extractor: pdfminer
+  skip_encrypted: true
+  include_headers_footers: true
+  hyphen_rejoin: false
+
+normalize:
+  unicode: NFKC
+  lowercase_english: true
+  remove_punct: true
+  collapse_spaces: true
+  exclude_numeric_only: true
+  include_mixed_alnum: true
+
+korean:
+  tokenizer: mecab
+  include_pos: [NNG, NNP]
+  exclude_pos: [NNB, NR, XSN]
+  make_compound_nouns: true
+  compound_max_len: 3
+
+counting:
+  sort_by: ["빈도:desc", "출현문서수:desc", "단어:asc"]
+
+logging:
+  log_file: ./out/run.log
+  level: INFO
+
+performance:
+  parallelism: auto
+  streaming_merge: true
